@@ -64,17 +64,11 @@ function renderShell(): void {
         <div class="hero-copy">
           <p class="eyebrow">Local image console</p>
           <h1>生圖工作台</h1>
-          <p class="hero-subtitle">專為個人使用設計的影像生成工作台，支援文字、風格、參考圖片與歷史管理。</p>
+          <p class="hero-subtitle">專為個人使用設計的影像生成工作台，<br/>支援文字、風格、參考圖片與歷史管理。</p>
           <div class="hero-actions">
             <button class="primary-button" id="start-creating" type="button">開始創作</button>
             <button class="secondary-button" id="random-template" type="button">靈感推薦</button>
           </div>
-        </div>
-        <div class="negative-rail" aria-label="操作流程">
-          <div class="rail-frame"><span>Prompt</span><strong>輸入描述</strong></div>
-          <div class="rail-frame"><span>Style</span><strong>套用風格</strong></div>
-          <div class="rail-frame"><span>Image</span><strong>加入參考</strong></div>
-          <div class="rail-frame"><span>Export</span><strong>下載管理</strong></div>
         </div>
       </section>
 
@@ -143,7 +137,7 @@ function renderShell(): void {
               </div>
             </div>
             <div class="form-grid">
-              ${selectField('size', '尺寸', ['1024x1024', '1024x1536', '1536x1024', '2048x2048', '2048x1152', '3840x2160', '2160x3840', 'auto'])}
+              ${selectField('size', '尺寸', ['1024x1024', '1024x1536', '1536x1024', '2048x2048', '2048x1152', '2160x3840', '3840x2160', 'auto'])}
               ${selectField('quality', '品質', ['low', 'medium', 'high', 'auto'])}
               ${selectField('format', '格式', ['png', 'jpeg', 'webp'])}
               ${selectField('background', '背景', ['auto', 'opaque', 'transparent'])}

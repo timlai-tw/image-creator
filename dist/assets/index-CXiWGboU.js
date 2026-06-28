@@ -22,12 +22,6 @@
             <button class="secondary-button" id="random-template" type="button">靈感推薦</button>
           </div>
         </div>
-        <div class="negative-rail" aria-label="操作流程">
-          <div class="rail-frame"><span>Prompt</span><strong>輸入描述</strong></div>
-          <div class="rail-frame"><span>Style</span><strong>套用風格</strong></div>
-          <div class="rail-frame"><span>Image</span><strong>加入參考</strong></div>
-          <div class="rail-frame"><span>Export</span><strong>下載管理</strong></div>
-        </div>
       </section>
 
       <section class="workspace" id="workspace">

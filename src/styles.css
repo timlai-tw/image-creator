@@ -139,14 +139,18 @@ main {
 
 .hero {
   width: min(var(--page-width), calc(100% - 32px));
-  min-height: 600px;
+  min-height: 400px;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(360px, 0.88fr);
-  align-items: center;
-  gap: clamp(24px, 5vw, 64px);
+  grid-template-columns: 1fr;
+  place-items: center;
   margin: 0 auto;
   padding: 80px clamp(20px, 5vw, 80px);
   background: var(--canvas);
+  text-align: center;
+}
+
+.hero-copy {
+  width: min(900px, 100%);
 }
 
 .eyebrow {
@@ -167,10 +171,10 @@ p {
 }
 
 h1 {
-  max-width: 720px;
+  max-width: none;
   margin-bottom: 17px;
   font-family: system-ui, -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", sans-serif;
-  font-size: clamp(40px, 5.6vw, 56px);
+  font-size: clamp(48px, 7vw, 80px);
   font-weight: 600;
   line-height: 1.07;
   letter-spacing: -0.02em;
@@ -193,13 +197,19 @@ h3 {
 }
 
 .hero-subtitle {
-  max-width: 660px;
+  max-width: 780px;
+  margin-inline: auto;
+  margin-bottom: 32px;
   color: var(--ink);
   font-family: system-ui, -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", sans-serif;
   font-size: clamp(21px, 2.25vw, 28px);
   font-weight: 400;
   line-height: 1.19;
   letter-spacing: 0.196px;
+}
+
+.hero-actions {
+  justify-content: center;
 }
 
 .primary-button,

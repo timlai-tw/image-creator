@@ -1,0 +1,15 @@
+[  -16457ms] [VERBOSE] [DOM] Password field is not contained in a form: (More info: https://goo.gl/9p2vKq) %o @ https://learn.duotify.com/user/webapps/image-creator/:0
+[  -16457ms] [VERBOSE] [DOM] Password field is not contained in a form: (More info: https://goo.gl/9p2vKq) %o @ https://learn.duotify.com/user/webapps/image-creator/:0
+[  -16457ms] [VERBOSE] [DOM] Password field is not contained in a form: (More info: https://goo.gl/9p2vKq) %o @ https://learn.duotify.com/user/webapps/image-creator/:0
+[  145312ms] Error: 無法開啟新分頁，請確認瀏覽器未阻擋彈出視窗。
+    at openAutoForImage (https://learn.duotify.com/user/webapps/image-creator/app.js:1:48856)
+    at HTMLButtonElement.handleGenerate (https://learn.duotify.com/user/webapps/image-creator/app.js:1:186287)
+[  160644ms] Error: 無法開啟新分頁，請確認瀏覽器未阻擋彈出視窗。
+    at openAutoForImage (https://learn.duotify.com/user/webapps/image-creator/app.js:1:48856)
+    at HTMLButtonElement.handleGenerate (https://learn.duotify.com/user/webapps/image-creator/app.js:1:186287)
+[  162426ms] Error: 無法開啟新分頁，請確認瀏覽器未阻擋彈出視窗。
+    at openAutoForImage (https://learn.duotify.com/user/webapps/image-creator/app.js:1:48856)
+    at HTMLButtonElement.handleGenerate (https://learn.duotify.com/user/webapps/image-creator/app.js:1:186287)
+[  192404ms] [VERBOSE] [DOM] Password field is not contained in a form: (More info: https://goo.gl/9p2vKq) %o @ https://learn.duotify.com/user/webapps/image-creator/:0
+[  192404ms] [VERBOSE] [DOM] Password field is not contained in a form: (More info: https://goo.gl/9p2vKq) %o @ https://learn.duotify.com/user/webapps/image-creator/:0
+[  192404ms] [VERBOSE] [DOM] Password field is not contained in a form: (More info: https://goo.gl/9p2vKq) %o @ https://learn.duotify.com/user/webapps/image-creator/:0

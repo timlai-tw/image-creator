@@ -1,0 +1,284 @@
+- generic [ref=e1]:
+  - main [ref=e2]:
+    - button "系統設定 快捷鍵：Alt+S，超省時！" [active] [ref=e4] [cursor=pointer]
+    - generic [ref=e5]:
+      - generic [ref=e6]:
+        - generic [ref=e7]:
+          - img "多奇生圖工坊 Logo" [ref=e8]
+          - generic [ref=e9]:
+            - paragraph [ref=e10]: GPT-Image-2 · OpenAI / Azure OpenAI · Nano Banana Pro
+            - heading "多奇生圖工坊" [level=1] [ref=e11]
+        - paragraph [ref=e12]: 專業、穩定、可控的影像生成工作台，讓創作更有效率。
+        - generic [ref=e13]:
+          - button "開始創作" [ref=e14] [cursor=pointer]
+          - button "靈感推薦" [ref=e15] [cursor=pointer]
+      - generic [ref=e16]:
+        - heading "操作流程" [level=3] [ref=e17]
+        - list [ref=e18]:
+          - listitem [ref=e19]: 點右上角「系統設定」填入連線資訊
+          - listitem [ref=e20]: 選擇提示詞與風格
+          - listitem [ref=e21]: 點擊「開始生圖」
+        - generic [ref=e22]: 支援多張輸出、即時預覽、下載圖檔與全螢幕檢視
+    - generic [ref=e23]:
+      - generic [ref=e24]:
+        - heading "1. 提示詞與風格" [level=2] [ref=e25]
+        - paragraph [ref=e26]: 輸入你的畫面描述，或套用範本與風格關鍵字。
+      - generic [ref=e28]:
+        - generic [ref=e29]: 你的描述
+        - textbox "你的描述" [ref=e30]:
+          - /placeholder: 描述你想要的畫面，例如：一隻穿著雨衣的柯基在雨中跳舞
+          - text: 全玻璃展廳展示未來設備，空間極簡、線條俐落
+        - generic [ref=e31]: 支援中文輸入，建議描述主體、場景、光線與情緒。快捷鍵：Ctrl+Enter 開始生圖、Alt+C 清空風格，超省時！
+        - generic [ref=e32]:
+          - button "清空" [ref=e33] [cursor=pointer]
+          - button "範例填入" [ref=e34] [cursor=pointer]
+        - generic [ref=e35]:
+          - button "貼上、拖曳或點擊上傳參考圖片" [ref=e36] [cursor=pointer]:
+            - img [ref=e37]
+            - generic [ref=e40]: 貼上、拖曳或點擊上傳參考圖片
+          - generic [ref=e41]: 支援 Ctrl+V 貼上圖片，也可拖曳到輸入框。僅支援 PNG/JPEG，最多 16 張，單張上限 50 MB。
+      - generic [ref=e42]:
+        - heading "常用提示詞範本" [level=3] [ref=e43]
+        - generic [ref=e44]:
+          - button "晨光咖啡館 晨光穿透的石材咖啡館，奶泡紋理與杯緣蒸氣清晰可見，近距離拍攝" [ref=e45] [cursor=pointer]:
+            - strong [ref=e46]: 晨光咖啡館
+            - text: 晨光穿透的石材咖啡館，奶泡紋理與杯緣蒸氣清晰可見，近距離拍攝
+          - button "雲端浮島 雲海之上懸停著碎片群島與水幕，廣角視野，柔光暈染" [ref=e47] [cursor=pointer]:
+            - strong [ref=e48]: 雲端浮島
+            - text: 雲海之上懸停著碎片群島與水幕，廣角視野，柔光暈染
+          - button "童話氣球遊行 童話城市的氣球遊行，小朋友在空中揮手，甜美柔彩" [ref=e49] [cursor=pointer]:
+            - strong [ref=e50]: 童話氣球遊行
+            - text: 童話城市的氣球遊行，小朋友在空中揮手，甜美柔彩
+          - button "水彩山嵐湖 山嵐繚繞的湖面與松林倒影，水彩暈染層次細膩" [ref=e51] [cursor=pointer]:
+            - strong [ref=e52]: 水彩山嵐湖
+            - text: 山嵐繚繞的湖面與松林倒影，水彩暈染層次細膩
+          - button "像素霓虹街機 8-bit 霓虹遊戲廳走道，雨後水漬倒影，速度感強" [ref=e53] [cursor=pointer]:
+            - strong [ref=e54]: 像素霓虹街機
+            - text: 8-bit 霓虹遊戲廳走道，雨後水漬倒影，速度感強
+          - button "3D 爆炸結構 金屬質感智慧手錶剖面展開示意，結構清晰" [ref=e55] [cursor=pointer]:
+            - strong [ref=e56]: 3D 爆炸結構
+            - text: 金屬質感智慧手錶剖面展開示意，結構清晰
+          - button "電影感追逐 未來城市磁浮列車高速穿梭追逐，強烈光影對比" [ref=e57] [cursor=pointer]:
+            - strong [ref=e58]: 電影感追逐
+            - text: 未來城市磁浮列車高速穿梭追逐，強烈光影對比
+          - button "復古旅行海報 復古旅行海報，手繪字體與色塊構成，復古紙張紋理" [ref=e59] [cursor=pointer]:
+            - strong [ref=e60]: 復古旅行海報
+            - text: 復古旅行海報，手繪字體與色塊構成，復古紙張紋理
+          - button "玻璃未來展廳 全玻璃展廳展示科技裝置，空間極簡、線條精準" [ref=e61] [cursor=pointer]:
+            - strong [ref=e62]: 玻璃未來展廳
+            - text: 全玻璃展廳展示科技裝置，空間極簡、線條精準
+          - button "陶瓷茶具特寫 手作陶瓷茶杯特寫，光澤質感與手作紋理清晰" [ref=e63] [cursor=pointer]:
+            - strong [ref=e64]: 陶瓷茶具特寫
+            - text: 手作陶瓷茶杯特寫，光澤質感與手作紋理清晰
+          - button "布料質感時裝 層疊布料的時裝造型，材質細節明顯，背景純色" [ref=e65] [cursor=pointer]:
+            - strong [ref=e66]: 布料質感時裝
+            - text: 層疊布料的時裝造型，材質細節明顯，背景純色
+          - button "紙雕城市模型 紙雕街區模型，幾何建築層次分明，光影細緻" [ref=e67] [cursor=pointer]:
+            - strong [ref=e68]: 紙雕城市模型
+            - text: 紙雕街區模型，幾何建築層次分明，光影細緻
+      - generic [ref=e69]:
+        - heading "風格調色盤" [level=3] [ref=e70]
+        - generic [ref=e71]:
+          - generic [ref=e72]:
+            - heading "畫風" [level=4] [ref=e73]
+            - generic [ref=e74]:
+              - button "寫實" [ref=e75] [cursor=pointer]
+              - button "插畫" [ref=e76] [cursor=pointer]
+              - button "繪本" [ref=e77] [cursor=pointer]
+              - button "水彩" [ref=e78] [cursor=pointer]
+              - button "像素風" [ref=e79] [cursor=pointer]
+              - button "3D" [ref=e80] [cursor=pointer]
+              - button "電影感" [ref=e81] [cursor=pointer]
+          - generic [ref=e82]:
+            - heading "情緒" [level=4] [ref=e83]
+            - generic [ref=e84]:
+              - button "溫暖" [ref=e85] [cursor=pointer]
+              - button "夢幻" [ref=e86] [cursor=pointer]
+              - button "活力" [ref=e87] [cursor=pointer]
+              - button "安靜" [ref=e88] [cursor=pointer]
+              - button "可愛" [ref=e89] [cursor=pointer]
+          - generic [ref=e90]:
+            - heading "光線" [level=4] [ref=e91]
+            - generic [ref=e92]:
+              - button "柔和光" [ref=e93] [cursor=pointer]
+              - button "棚拍" [ref=e94] [cursor=pointer]
+              - button "黃金時刻" [ref=e95] [cursor=pointer]
+              - button "霓虹" [ref=e96] [cursor=pointer]
+              - button "高對比" [ref=e97] [cursor=pointer]
+          - generic [ref=e98]:
+            - heading "色彩" [level=4] [ref=e99]
+            - generic [ref=e100]:
+              - button "粉彩" [ref=e101] [cursor=pointer]
+              - button "繽紛" [ref=e102] [cursor=pointer]
+              - button "低彩度" [ref=e103] [cursor=pointer]
+              - button "單色" [ref=e104] [cursor=pointer]
+              - button "乾淨" [ref=e105] [cursor=pointer]
+          - generic [ref=e106]:
+            - heading "構圖" [level=4] [ref=e107]
+            - generic [ref=e108]:
+              - button "廣角" [ref=e109] [cursor=pointer]
+              - button "特寫" [ref=e110] [cursor=pointer]
+              - button "極簡" [ref=e111] [cursor=pointer]
+              - button "平面" [ref=e112] [cursor=pointer]
+              - button "史詩" [ref=e113] [cursor=pointer]
+              - button "概念藝術" [ref=e114] [cursor=pointer]
+          - generic [ref=e115]:
+            - heading "主題" [level=4] [ref=e116]
+            - generic [ref=e117]:
+              - button "賽博朋克" [ref=e118] [cursor=pointer]
+              - button "奇幻" [ref=e119] [cursor=pointer]
+              - button "自然" [ref=e120] [cursor=pointer]
+              - button "未來感" [ref=e121] [cursor=pointer]
+              - button "復古" [ref=e122] [cursor=pointer]
+          - generic [ref=e123]:
+            - heading "材質" [level=4] [ref=e124]
+            - generic [ref=e125]:
+              - button "玻璃感" [ref=e126] [cursor=pointer]
+              - button "金屬感" [ref=e127] [cursor=pointer]
+              - button "紙質感" [ref=e128] [cursor=pointer]
+              - button "布料感" [ref=e129] [cursor=pointer]
+              - button "陶瓷感" [ref=e130] [cursor=pointer]
+          - generic [ref=e131]:
+            - heading "鏡頭" [level=4] [ref=e132]
+            - generic [ref=e133]:
+              - button "微距" [ref=e134] [cursor=pointer]
+              - button "移軸" [ref=e135] [cursor=pointer]
+              - button "散景" [ref=e136] [cursor=pointer]
+              - button "長焦" [ref=e137] [cursor=pointer]
+              - button "魚眼" [ref=e138] [cursor=pointer]
+        - button "清空風格 快捷鍵：Alt+C，超省時！" [ref=e140] [cursor=pointer]
+    - generic [ref=e141]:
+      - generic [ref=e142]:
+        - generic [ref=e143]:
+          - heading "2. 輸出設定" [level=2] [ref=e144]
+          - button "重置設定" [ref=e145] [cursor=pointer]
+        - paragraph [ref=e146]: 從固定選項挑選尺寸、品質、格式與其他進階設定。
+      - generic [ref=e147]:
+        - generic [ref=e148]:
+          - generic [ref=e149]: 尺寸
+          - combobox "尺寸" [ref=e150]:
+            - option "1024 x 1024 (方形)"
+            - option "1024 x 1536 (直式)"
+            - option "1536 x 1024 (橫式)"
+            - option "2048 x 2048 (2K 方形)"
+            - option "2048 x 1152 (2K 橫式)"
+            - option "3840 x 2160 (4K 橫式)"
+            - option "2160 x 3840 (4K 直式)"
+            - option "auto (若支援)" [selected]
+        - generic [ref=e151]:
+          - generic [ref=e152]: 品質
+          - combobox "品質" [ref=e153]:
+            - option "low (更快、更省)"
+            - option "medium (平衡)" [selected]
+            - option "high (最佳畫質)"
+            - option "auto (若支援)"
+        - generic [ref=e154]:
+          - generic [ref=e155]: 格式
+          - generic [ref=e156]:
+            - generic [ref=e157] [cursor=pointer]:
+              - radio "PNG" [checked] [ref=e158]
+              - generic [ref=e159]: PNG
+            - generic [ref=e160] [cursor=pointer]:
+              - radio "JPEG" [ref=e161]
+              - generic [ref=e162]: JPEG
+            - generic [ref=e163] [cursor=pointer]:
+              - radio "WebP" [ref=e164]
+              - generic [ref=e165]: WebP
+          - generic [ref=e166]: Azure 目前僅支援 PNG/JPEG。
+        - generic [ref=e167]:
+          - generic [ref=e168]: 背景
+          - generic [ref=e169]:
+            - generic [ref=e170] [cursor=pointer]:
+              - radio "自動" [checked] [ref=e171]
+              - generic [ref=e172]: 自動
+            - generic [ref=e173] [cursor=pointer]:
+              - radio "不透明" [ref=e174]
+              - generic [ref=e175]: 不透明
+            - generic [ref=e176] [cursor=pointer]:
+              - radio "透明" [ref=e177]
+              - generic [ref=e178]: 透明
+        - generic [ref=e179]:
+          - generic [ref=e180]: 張數
+          - slider "張數" [ref=e181]: "1"
+          - generic [ref=e182]: "1"
+        - generic [ref=e183]:
+          - generic [ref=e184]: 壓縮
+          - slider "壓縮" [disabled] [ref=e185]: "100"
+          - generic [ref=e186]: "100"
+          - generic [ref=e187]: 僅 jpeg/webp 生效。
+        - generic [ref=e188]:
+          - generic [ref=e189]: 審查模式
+          - generic [ref=e190]:
+            - generic [ref=e191] [cursor=pointer]:
+              - radio "auto (預設)" [checked] [ref=e192]
+              - generic [ref=e193]: auto (預設)
+            - generic [ref=e194] [cursor=pointer]:
+              - radio "low (較寬鬆)" [ref=e195]
+              - generic [ref=e196]: low (較寬鬆)
+      - generic [ref=e197]: PNG 格式不會使用壓縮參數。
+    - generic [ref=e198]:
+      - generic [ref=e199]:
+        - heading "3. 開始生圖" [level=2] [ref=e200]
+        - paragraph [ref=e201]: 準備好了就開始產生圖片吧！
+      - generic [ref=e202]:
+        - button "開始生圖 快捷鍵：Ctrl+Enter，超省時！" [ref=e203] [cursor=pointer]
+        - generic [ref=e204]:
+          - generic [ref=e205]: 等待輸入
+          - generic [ref=e206]: 00:00
+  - dialog [ref=e212]:
+    - generic [ref=e214]:
+      - generic [ref=e215]:
+        - heading "系統設定" [level=2] [ref=e217]
+        - button "關閉" [ref=e218] [cursor=pointer]: ✕
+      - generic [ref=e219]:
+        - generic [ref=e220]:
+          - generic [ref=e221]:
+            - heading "連線設定" [level=2] [ref=e222]
+            - button "測試連線" [ref=e223] [cursor=pointer]
+          - tablist "提供者" [ref=e224]:
+            - tab "OpenAI" [selected] [ref=e225] [cursor=pointer]
+            - tab "Azure OpenAI" [ref=e226] [cursor=pointer]
+            - tab "Gemini API" [ref=e227] [cursor=pointer]
+            - tab "ChatGPT" [ref=e228] [cursor=pointer]
+            - tab "Gemini" [ref=e229] [cursor=pointer]
+          - paragraph [ref=e230]: 請輸入 OpenAI API Key；可選擇調整 Base URL 與 Model。
+        - generic [ref=e232]:
+          - generic [ref=e233]:
+            - generic [ref=e234]:
+              - generic [ref=e235]: Base URL
+              - button "預設值" [ref=e236] [cursor=pointer]
+            - textbox "Base URL" [ref=e237]:
+              - /placeholder: https://api.openai.com/v1
+              - text: https://api.openai.com/v1
+            - generic [ref=e238]: 預設使用 OpenAI 官方 API；若使用 Azure OpenAI v1 或任何 OpenAI API 相容端點可自行調整。
+          - generic [ref=e239]:
+            - generic [ref=e240]: Model
+            - textbox "Model" [ref=e241]:
+              - /placeholder: gpt-image-2
+              - text: gpt-image-2
+            - generic [ref=e242]:
+              - text: 例如：
+              - button "gpt-image-2" [ref=e243] [cursor=pointer]
+              - text: 、
+              - button "gpt-image-1.5" [ref=e244] [cursor=pointer]
+              - text: 、
+              - button "gpt-image-1" [ref=e245] [cursor=pointer]
+              - text: 、
+              - button "gpt-image-1-mini" [ref=e246] [cursor=pointer]
+          - generic [ref=e247]:
+            - generic [ref=e248]: API Key
+            - generic [ref=e249]:
+              - textbox "API Key" [ref=e250]:
+                - /placeholder: 請輸入你的 OpenAI API Key
+              - button "顯示 API Key" [ref=e251] [cursor=pointer]:
+                - img [ref=e252]
+  - contentinfo [ref=e207]:
+    - generic [ref=e208]:
+      - text: © 2026 本工具由
+      - link "Will 保哥的技術交流中心" [ref=e209] [cursor=pointer]:
+        - /url: https://www.facebook.com/will.fans/
+      - text: 設計、開發與維護｜歡迎報名我的
+      - link "Nano Banana Pro 錦囊妙計：資訊圖表生成的工程化方法" [ref=e210] [cursor=pointer]:
+        - /url: https://learn.duotify.com/courses/nbp-1
+      - text: 課程 ‍
+    - generic [ref=e211]: v0.1.6

@@ -173,7 +173,7 @@ function renderShell(): void {
                 <h2>生成結果與歷史</h2>
               </div>
               <div class="mini-actions">
-                <button class="text-button" id="download-zip" type="button">下載全部 ZIP</button>
+                <button class="text-button" id="download-zip" type="button">下載全部</button>
                 <button class="text-button danger" id="clear-history" type="button">清除全部</button>
               </div>
             </div>

@@ -73,113 +73,109 @@ function renderShell(): void {
       </section>
 
       <section class="workspace" id="workspace">
-        <div class="column main-column">
-          <article class="panel prompt-panel">
-            <div class="panel-heading">
-              <div>
-                <p class="eyebrow">Prompt</p>
-                <h2>描述畫面</h2>
-              </div>
-              <div class="mini-actions">
-                <button class="text-button" id="clear-prompt" type="button">清空</button>
-                <button class="text-button" id="fill-example" type="button">範例填入</button>
-              </div>
+        <article class="panel prompt-panel">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">Prompt</p>
+              <h2>描述畫面</h2>
             </div>
-            <textarea id="prompt" maxlength="32000" placeholder="描述你想要的畫面，例如：一隻穿著雨衣的柯基在雨中跳舞"></textarea>
-            <div class="field-note"><span id="prompt-count">0</span> / 32000 字元，按 Ctrl+Enter 開始生圖。</div>
-          </article>
+            <div class="mini-actions">
+              <button class="text-button" id="clear-prompt" type="button">清空</button>
+              <button class="text-button" id="fill-example" type="button">範例填入</button>
+            </div>
+          </div>
+          <textarea id="prompt" maxlength="32000" placeholder="描述你想要的畫面，例如：一隻穿著雨衣的柯基在雨中跳舞"></textarea>
+          <div class="field-note"><span id="prompt-count">0</span> / 32000 字元，按 Ctrl+Enter 開始生圖。</div>
+        </article>
 
-          <article class="panel">
-            <div class="panel-heading">
-              <div>
-                <p class="eyebrow">Reference</p>
-                <h2>參考圖片</h2>
-              </div>
-              <span class="field-note" id="reference-limit"></span>
+        <article class="panel">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">Reference</p>
+              <h2>參考圖片</h2>
             </div>
-            <label class="dropzone" id="dropzone">
-              <input id="reference-input" type="file" accept="image/png,image/jpeg,image/jpg" multiple />
-              <span class="drop-icon">+</span>
-              <strong>拖曳、點擊或 Ctrl+V 貼上圖片</strong>
-              <span>支援 PNG / JPEG，會以 SHA-256 避免重複加入。</span>
-            </label>
-            <div class="reference-list" id="reference-list"></div>
-          </article>
+            <span class="field-note" id="reference-limit"></span>
+          </div>
+          <label class="dropzone" id="dropzone">
+            <input id="reference-input" type="file" accept="image/png,image/jpeg,image/jpg" multiple />
+            <span class="drop-icon">+</span>
+            <strong>拖曳、點擊或 Ctrl+V 貼上圖片</strong>
+            <span>支援 PNG / JPEG，會以 SHA-256 避免重複加入。</span>
+          </label>
+          <div class="reference-list" id="reference-list"></div>
+        </article>
 
-          <article class="panel">
-            <div class="panel-heading">
-              <div>
-                <p class="eyebrow">Templates</p>
-                <h2>提示詞範本</h2>
-              </div>
+        <article class="panel">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">Templates</p>
+              <h2>提示詞範本</h2>
             </div>
-            <div class="template-grid" id="template-grid"></div>
-          </article>
+          </div>
+          <div class="template-grid" id="template-grid"></div>
+        </article>
 
-          <article class="panel">
-            <div class="panel-heading">
-              <div>
-                <p class="eyebrow">Palette</p>
-                <h2>風格調色盤</h2>
-              </div>
-              <button class="text-button" id="clear-styles" type="button">清空風格</button>
+        <article class="panel">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">Palette</p>
+              <h2>風格調色盤</h2>
             </div>
-            <div id="style-groups"></div>
-          </article>
-        </div>
+            <button class="text-button" id="clear-styles" type="button">清空風格</button>
+          </div>
+          <div id="style-groups"></div>
+        </article>
 
-        <aside class="column side-column">
-          <article class="panel output-panel">
-            <div class="panel-heading">
-              <div>
-                <p class="eyebrow">Output</p>
-                <h2>輸出設定</h2>
-              </div>
+        <article class="panel output-panel">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">Output</p>
+              <h2>輸出設定</h2>
             </div>
-            <div class="form-grid">
-              ${selectField('size', '尺寸', ['1024x1024', '1024x1536', '1536x1024', '2048x2048', '2048x1152', '2160x3840', '3840x2160', 'auto'])}
-              ${selectField('quality', '品質', ['low', 'medium', 'high', 'auto'])}
-              ${selectField('format', '格式', ['png', 'jpeg', 'webp'])}
-              ${selectField('background', '背景', ['auto', 'opaque', 'transparent'])}
-              ${numberField('count', '張數', 1, 10)}
-              ${numberField('compression', '壓縮', 0, 100)}
-              ${selectField('moderation', '審查模式', ['auto', 'low'])}
-              ${selectField('geminiAspectRatio', 'Aspect ratio', ['1:1', '2:3', '3:2', '3:4', '4:3', '4:5', '5:4', '9:16', '16:9', '21:9'], 'gemini-only')}
-              ${selectField('geminiImageSize', 'Image size', ['1K', '2K', '4K'], 'gemini-only')}
-            </div>
-          </article>
+          </div>
+          <div class="form-grid">
+            ${selectField('size', '尺寸', ['1024x1024', '1024x1536', '1536x1024', '2048x2048', '2048x1152', '2160x3840', '3840x2160', 'auto'])}
+            ${selectField('quality', '品質', ['low', 'medium', 'high', 'auto'])}
+            ${selectField('format', '格式', ['png', 'jpeg', 'webp'])}
+            ${selectField('background', '背景', ['auto', 'opaque', 'transparent'])}
+            ${numberField('count', '張數', 1, 10)}
+            ${numberField('compression', '壓縮', 0, 100)}
+            ${selectField('moderation', '審查模式', ['auto', 'low'])}
+            ${selectField('geminiAspectRatio', 'Aspect ratio', ['1:1', '2:3', '3:2', '3:4', '4:3', '4:5', '5:4', '9:16', '16:9', '21:9'], 'gemini-only')}
+            ${selectField('geminiImageSize', 'Image size', ['1K', '2K', '4K'], 'gemini-only')}
+          </div>
+        </article>
 
-          <article class="panel generate-panel">
-            <div class="panel-heading">
-              <div>
-                <p class="eyebrow">Generate</p>
-                <h2>開始生圖</h2>
-              </div>
-              <span class="status-pill" id="status-pill">等待輸入</span>
+        <article class="panel generate-panel">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">Generate</p>
+              <h2>開始生圖</h2>
             </div>
-            <button class="primary-button wide" id="generate" type="button">開始生圖</button>
-            <div class="run-meta">
-              <span>Provider：<strong id="provider-label"></strong></span>
-              <span>Timer：<strong id="timer">00:00</strong></span>
-            </div>
-            <div class="error-box" id="error-box" hidden></div>
-            <div class="summary-box" id="summary-box"></div>
-          </article>
+            <span class="status-pill" id="status-pill">等待輸入</span>
+          </div>
+          <button class="primary-button wide" id="generate" type="button">開始生圖</button>
+          <div class="run-meta">
+            <span>Provider：<strong id="provider-label"></strong></span>
+            <span>Timer：<strong id="timer">00:00</strong></span>
+          </div>
+          <div class="error-box" id="error-box" hidden></div>
+          <div class="summary-box" id="summary-box"></div>
+        </article>
 
-          <article class="panel">
-            <div class="panel-heading">
-              <div>
-                <p class="eyebrow">Gallery</p>
-                <h2>生成結果與歷史</h2>
-              </div>
-              <div class="mini-actions">
-                <button class="text-button" id="download-zip" type="button">下載全部</button>
-                <button class="text-button danger" id="clear-history" type="button">清除全部</button>
-              </div>
+        <article class="panel">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">Gallery</p>
+              <h2>生成結果與歷史</h2>
             </div>
-            <div class="gallery" id="gallery"></div>
-          </article>
-        </aside>
+            <div class="mini-actions">
+              <button class="text-button" id="download-zip" type="button">下載全部</button>
+              <button class="text-button danger" id="clear-history" type="button">清除全部</button>
+            </div>
+          </div>
+          <div class="gallery" id="gallery"></div>
+        </article>
       </section>
     </main>
 
@@ -229,6 +225,20 @@ function renderShell(): void {
           <span class="field-note" id="test-result">測試圖不會寫入歷史。</span>
         </div>
         <div class="test-preview" id="test-preview"></div>
+      </section>
+    </div>
+
+    <div class="modal" id="prompt-modal" hidden>
+      <div class="modal-backdrop" data-close-prompt-modal></div>
+      <section class="modal-card prompt-modal-card" role="dialog" aria-modal="true" aria-labelledby="prompt-modal-title">
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow">Prompt</p>
+            <h2 id="prompt-modal-title">生成提示詞</h2>
+          </div>
+          <button class="icon-button" type="button" data-close-prompt-modal aria-label="關閉提示詞">×</button>
+        </div>
+        <pre class="prompt-preview" id="history-prompt"></pre>
       </section>
     </div>
 
@@ -309,6 +319,7 @@ function bindEvents(): void {
   });
 
   document.querySelectorAll<HTMLElement>('[data-close-modal]').forEach(element => element.addEventListener('click', closeModal));
+  document.querySelectorAll<HTMLElement>('[data-close-prompt-modal]').forEach(element => element.addEventListener('click', closePromptModal));
   document.querySelectorAll<HTMLButtonElement>('[data-template-index]').forEach(button => {
     button.addEventListener('click', () => applyTemplate(templates[Number(button.dataset.templateIndex)]));
   });
@@ -356,6 +367,7 @@ function bindEvents(): void {
     }
     if (event.key === 'Escape') {
       closeModal();
+      closePromptModal();
       closeLightbox();
     }
     if (!$('#lightbox').hasAttribute('hidden') && event.key === 'ArrowLeft') moveLightbox(-1);
@@ -641,6 +653,7 @@ function renderHistory(): void {
             <strong>${entry.fileName}</strong>
             <span>${providerName(entry.provider)} · ${dimensions} · ${formatBytes(entry.sizeBytes)}</span>
             <div class="card-actions">
+              <button class="text-button" type="button" data-view-prompt="${entry.id}">提示詞</button>
               <button class="text-button" type="button" data-download="${entry.id}">下載</button>
               <button class="text-button danger" type="button" data-delete="${entry.id}">刪除</button>
             </div>
@@ -658,9 +671,23 @@ function renderHistory(): void {
       if (entry) downloadBlob(entry.blob, entry.fileName);
     });
   });
+  document.querySelectorAll<HTMLButtonElement>('[data-view-prompt]').forEach(button => {
+    button.addEventListener('click', () => showHistoryPrompt(button.dataset.viewPrompt ?? ''));
+  });
   document.querySelectorAll<HTMLButtonElement>('[data-delete]').forEach(button => {
     button.addEventListener('click', () => void removeHistoryEntry(button.dataset.delete ?? ''));
   });
+}
+
+function showHistoryPrompt(id: string): void {
+  const entry = historyEntries.find(item => item.id === id);
+  if (!entry) return;
+  $('#history-prompt').textContent = entry.prompt || '此圖片未保存提示詞。';
+  $('#prompt-modal').removeAttribute('hidden');
+}
+
+function closePromptModal(): void {
+  $('#prompt-modal').setAttribute('hidden', '');
 }
 
 async function removeHistoryEntry(id: string): Promise<void> {

@@ -1,0 +1,14 @@
+D:\github\image-creator\.vscode\settings.json
+D:\github\image-creator\package.json
+D:\github\image-creator\src\main.ts
+D:\github\image-creator\src\prompt.ts
+D:\github\image-creator\src\providers.ts
+D:\github\image-creator\src\storage.ts
+D:\github\image-creator\src\types.ts
+D:\github\image-creator\src\utils.ts
+D:\github\image-creator\src\zip.ts
+D:\github\image-creator\tsconfig.json
+D:\github\image-creator\.azure\deployment-plan.md
+D:\github\image-creator\README.md
+D:\github\image-creator\index.html
+D:\github\image-creator\public\favicon.svg

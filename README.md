@@ -55,6 +55,30 @@ npm run build
 
 建置結果會輸出到 `dist/`。
 
+### 部署到既有 Azure App Service
+
+專案根目錄提供 `deploy.ps1`，會自動：
+
+1. 切換到指定 Azure subscription
+2. 執行 `npm run build`
+3. 產生 zip 部署包
+4. 部署到既有 App Service `image`
+5. 以 `curl` 驗證站台可連線
+
+執行方式：
+
+```powershell
+.\deploy.ps1
+```
+
+常用參數：
+
+```powershell
+.\deploy.ps1 -SkipBuild
+.\deploy.ps1 -KeepZip
+.\deploy.ps1 -SubscriptionId 3b303712-1a84-45eb-bfe6-9dc125bf0e6e -ResourceGroup timlai.dev -AppName image
+```
+
 ### 預覽建置結果
 
 ```bash

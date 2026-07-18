@@ -97,10 +97,10 @@ function renderShell(): void {
             <span class="field-note" id="reference-limit"></span>
           </div>
           <label class="dropzone" id="dropzone">
-            <input id="reference-input" type="file" accept="image/png,image/jpeg,image/jpg" multiple />
+            <input id="reference-input" type="file" accept="image/png,image/jpeg,image/jpg,image/heic,image/heif" multiple />
             <span class="drop-icon">+</span>
             <strong>拖曳、點擊或 Ctrl+V 貼上圖片</strong>
-            <span>支援 PNG / JPEG，會以 SHA-256 避免重複加入。</span>
+            <span>支援 PNG / JPEG / iPhone HEIC，會先轉成標準 PNG 再上傳。</span>
           </label>
           <div class="reference-list" id="reference-list"></div>
         </article>
@@ -490,13 +490,14 @@ async function addReferenceFiles(files: File[]): Promise<void> {
       const hash = await hashFile(file);
       if (references.some(reference => reference.hash === hash)) throw new Error(`「${file.name}」已加入，略過重複圖片。`);
       if (references.length >= getReferenceLimit()) throw new Error(`${providerName(settings.provider)} 最多可加入 ${getReferenceLimit()} 張參考圖片。`);
+      const normalizedFile = await normalizeReferenceFile(file);
       references.push({
         id: crypto.randomUUID(),
-        file,
+        file: normalizedFile,
         hash,
-        objectUrl: URL.createObjectURL(file),
-        mimeType: normalizeMimeType(file.type),
-        sizeBytes: file.size
+        objectUrl: URL.createObjectURL(normalizedFile),
+        mimeType: normalizedFile.type,
+        sizeBytes: normalizedFile.size
       });
     } catch (error) {
       showError(getMessage(error));
@@ -507,9 +508,81 @@ async function addReferenceFiles(files: File[]): Promise<void> {
 
 function validateReferenceFile(file: File): void {
   const type = normalizeMimeType(file.type);
-  if (!['image/png', 'image/jpeg'].includes(type)) throw new Error(`「${file.name}」不是支援的圖片格式，請使用 PNG 或 JPEG。`);
+  const extensionSupported = /\.(png|jpe?g|heic|heif)$/i.test(file.name);
+  if (!isSupportedReferenceMimeType(type) && !extensionSupported) throw new Error(`「${file.name}」不是支援的圖片格式，請使用 PNG、JPEG 或 iPhone HEIC。`);
   const maxBytes = 50 * 1024 * 1024;
   if (file.size > maxBytes) throw new Error(`「${file.name}」超過單張 50 MB 限制。`);
+}
+
+async function normalizeReferenceFile(file: File): Promise<File> {
+  const image = await decodeReferenceImage(file);
+  try {
+    const { width, height } = constrainDimensions(image.width, image.height, 4096);
+    const canvas = document.createElement('canvas');
+    canvas.width = width;
+    canvas.height = height;
+    const context = canvas.getContext('2d');
+    if (!context) throw new Error('瀏覽器無法建立圖片轉換畫布。');
+    context.drawImage(image.source, 0, 0, width, height);
+    const blob = await canvasToBlob(canvas, 'image/png');
+    return new File([blob], normalizedReferenceFileName(file.name), { type: 'image/png', lastModified: Date.now() });
+  } finally {
+    image.close();
+  }
+}
+
+async function decodeReferenceImage(file: File): Promise<{ source: CanvasImageSource; width: number; height: number; close: () => void }> {
+  if ('createImageBitmap' in window) {
+    try {
+      const bitmap = await createImageBitmap(file, { imageOrientation: 'from-image' });
+      return { source: bitmap, width: bitmap.width, height: bitmap.height, close: () => bitmap.close() };
+    } catch {
+      // Safari may decode camera formats through HTMLImageElement even when createImageBitmap rejects them.
+    }
+  }
+
+  return new Promise((resolve, reject) => {
+    const url = URL.createObjectURL(file);
+    const image = new Image();
+    image.onload = () => {
+      resolve({
+        source: image,
+        width: image.naturalWidth,
+        height: image.naturalHeight,
+        close: () => URL.revokeObjectURL(url)
+      });
+    };
+    image.onerror = () => {
+      URL.revokeObjectURL(url);
+      reject(new Error(`「${file.name}」無法在瀏覽器中解碼，請改用 PNG 或 JPEG。`));
+    };
+    image.src = url;
+  });
+}
+
+function canvasToBlob(canvas: HTMLCanvasElement, type: string): Promise<Blob> {
+  return new Promise((resolve, reject) => {
+    canvas.toBlob(blob => {
+      if (blob) resolve(blob);
+      else reject(new Error('圖片轉換失敗，請改用 PNG 或 JPEG。'));
+    }, type);
+  });
+}
+
+function constrainDimensions(width: number, height: number, maxSide: number): { width: number; height: number } {
+  const side = Math.max(width, height);
+  if (side <= maxSide) return { width, height };
+  const scale = maxSide / side;
+  return { width: Math.max(1, Math.round(width * scale)), height: Math.max(1, Math.round(height * scale)) };
+}
+
+function normalizedReferenceFileName(name: string): string {
+  const stem = name.replace(/\.[^.]+$/, '') || 'reference';
+  return `${stem}.png`;
+}
+
+function isSupportedReferenceMimeType(type: string): boolean {
+  return ['image/png', 'image/jpeg', 'image/heic', 'image/heif'].includes(type) || type.startsWith('image/heic-') || type.startsWith('image/heif-');
 }
 
 function applyReferenceLimits(): void {
@@ -848,7 +921,8 @@ async function hashFile(file: File): Promise<string> {
 }
 
 function normalizeMimeType(type: string): string {
-  return type === 'image/jpg' ? 'image/jpeg' : type;
+  if (type === 'image/jpg') return 'image/jpeg';
+  return type.toLowerCase();
 }
 
 function normalizeError(error: unknown): string {

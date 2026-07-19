@@ -17,6 +17,7 @@ export interface AppSettings {
   background: 'auto' | 'opaque' | 'transparent';
   compression: number;
   moderation: 'auto' | 'low';
+  limitReferenceImageLongSide: boolean;
   selectedStyles: string[];
 }
 

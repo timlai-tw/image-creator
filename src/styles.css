@@ -451,6 +451,24 @@ select {
   opacity: 0;
 }
 
+.reference-size-option {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 16px;
+  color: var(--ink);
+  font-size: 14px;
+  line-height: 1.43;
+  cursor: pointer;
+}
+
+.reference-size-option input {
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  accent-color: var(--primary);
+}
+
 .drop-icon {
   display: grid;
   place-items: center;

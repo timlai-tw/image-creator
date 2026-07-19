@@ -102,6 +102,10 @@ function renderShell(): void {
             <strong>拖曳、點擊或 Ctrl+V 貼上圖片</strong>
             <span>支援 PNG / JPEG / iPhone HEIC，會先轉成標準 PNG 再上傳。</span>
           </label>
+          <label class="reference-size-option">
+            <input type="checkbox" data-setting="limitReferenceImageLongSide" />
+            <span>限制參考圖片長邊上限為 1920px</span>
+          </label>
           <div class="reference-list" id="reference-list"></div>
         </article>
 
@@ -378,7 +382,11 @@ function bindEvents(): void {
 
 function readSettingElement(element: HTMLElement): void {
   const key = element.dataset.setting as keyof AppSettings;
-  const raw = element instanceof HTMLInputElement || element instanceof HTMLSelectElement ? element.value : '';
+  const raw = element instanceof HTMLInputElement && element.type === 'checkbox'
+    ? element.checked
+    : element instanceof HTMLInputElement || element instanceof HTMLSelectElement
+      ? element.value
+      : '';
   const value = key === 'count' ? clamp(Number(raw), 1, 10) : key === 'compression' ? clamp(Number(raw), 0, 100) : raw;
   settings = { ...settings, [key]: value };
   if (key === 'format') toggleCompression();
@@ -401,7 +409,11 @@ function updateSettingInputs(): void {
   document.querySelectorAll<HTMLInputElement | HTMLSelectElement>('[data-setting]').forEach(element => {
     const key = element.dataset.setting as keyof AppSettings;
     const value = settings[key];
-    element.value = Array.isArray(value) ? value.join(',') : String(value);
+    if (element instanceof HTMLInputElement && element.type === 'checkbox') {
+      element.checked = Boolean(value);
+    } else {
+      element.value = Array.isArray(value) ? value.join(',') : String(value);
+    }
   });
 }
 
@@ -518,7 +530,8 @@ function validateReferenceFile(file: File): void {
 async function normalizeReferenceFile(file: File): Promise<File> {
   const image = await decodeReferenceImage(file);
   try {
-    const { width, height } = constrainDimensions(image.width, image.height, 4096);
+    const maxSide = settings.limitReferenceImageLongSide ? 1920 : 4096;
+    const { width, height } = constrainDimensions(image.width, image.height, maxSide);
     const canvas = document.createElement('canvas');
     canvas.width = width;
     canvas.height = height;

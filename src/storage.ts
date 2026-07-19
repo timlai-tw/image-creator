@@ -24,6 +24,7 @@ export const defaultSettings: AppSettings = {
   background: 'auto',
   compression: 100,
   moderation: 'auto',
+  limitReferenceImageLongSide: true,
   selectedStyles: []
 };
 

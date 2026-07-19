@@ -1,5 +1,6 @@
 import type { GenerateRequest, ImageResult } from './types';
 import { assertUrl, base64ToBlob, blobToBase64 } from './utils';
+import { ProviderResponseError, type ResponseSnapshot } from './errors';
 
 const TEST_PROMPT = '一枚透明玻璃小方塊，柔和光，乾淨背景';
 
@@ -135,7 +136,7 @@ function buildImageForm(settings: GenerateRequest['settings'], prompt: string, f
 }
 
 async function parseOpenAiLikeResponse(response: Response, fallbackFormat: string): Promise<ImageResult[]> {
-  const json = await parseJson(response);
+  const { json, snapshot } = await parseJson(response);
   const data = Array.isArray(json.data) ? json.data : [];
   const results = data
     .map((item: Record<string, unknown>) => {
@@ -146,12 +147,12 @@ async function parseOpenAiLikeResponse(response: Response, fallbackFormat: strin
     })
     .filter((item): item is ImageResult => Boolean(item));
 
-  if (results.length === 0) throw new Error('回應中沒有可解析的圖片資料。');
+  if (results.length === 0) throw new ProviderResponseError('回應中沒有可解析的圖片資料。', snapshot);
   return results;
 }
 
 async function parseGeminiResponse(response: Response): Promise<ImageResult[]> {
-  const json = await parseJson(response);
+  const { json, snapshot } = await parseJson(response);
   const candidates = Array.isArray(json.candidates) ? json.candidates : [];
   const results: ImageResult[] = [];
 
@@ -168,23 +169,38 @@ async function parseGeminiResponse(response: Response): Promise<ImageResult[]> {
     }
   }
 
-  if (results.length === 0) throw new Error('Gemini API 回應中沒有 inline image。');
+  if (results.length === 0) throw new ProviderResponseError('Gemini API 回應中沒有 inline image。', snapshot);
   return results;
 }
 
-async function parseJson(response: Response): Promise<Record<string, unknown>> {
-  let json: Record<string, unknown>;
+async function parseJson(response: Response): Promise<{ json: Record<string, unknown>; snapshot: ResponseSnapshot }> {
+  const body = await response.text();
+  const snapshot: ResponseSnapshot = {
+    status: response.status,
+    statusText: response.statusText,
+    url: response.url,
+    headers: Object.fromEntries(response.headers.entries()),
+    body
+  };
+  let parsed: unknown;
   try {
-    json = (await response.json()) as Record<string, unknown>;
+    parsed = JSON.parse(body) as unknown;
   } catch (error) {
-    throw new Error(`回應 JSON 格式錯誤：${error instanceof Error ? error.message : String(error)}`);
+    const message = error instanceof Error ? error.message : String(error);
+    const summary = response.ok ? `回應 JSON 格式錯誤：${message}` : `請求失敗：HTTP ${response.status}`;
+    throw new ProviderResponseError(summary, snapshot, { cause: error });
   }
 
+  if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
+    throw new ProviderResponseError('回應 JSON 格式錯誤：頂層資料必須是物件。', snapshot);
+  }
+
+  const json = parsed as Record<string, unknown>;
   if (!response.ok) {
     const providerMessage = extractProviderError(json);
-    throw new Error(`請求失敗：HTTP ${response.status}${providerMessage ? `，${providerMessage}` : ''}`);
+    throw new ProviderResponseError(`請求失敗：HTTP ${response.status}${providerMessage ? `，${providerMessage}` : ''}`, snapshot);
   }
-  return json;
+  return { json, snapshot };
 }
 
 function extractProviderError(json: Record<string, unknown>): string {

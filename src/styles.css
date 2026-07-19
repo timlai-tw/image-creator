@@ -65,7 +65,8 @@ button:active {
 button:focus-visible,
 input:focus-visible,
 select:focus-visible,
-textarea:focus-visible {
+textarea:focus-visible,
+.error-details summary:focus-visible {
   outline: 2px solid var(--primary-focus);
   outline-offset: 3px;
 }
@@ -605,6 +606,52 @@ select {
   color: var(--danger);
   border: 1px solid rgba(215, 0, 21, 0.22);
   background: #fff2f4;
+  overflow: hidden;
+}
+
+.error-message {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.error-details {
+  margin-top: 12px;
+  border-top: 1px solid rgba(215, 0, 21, 0.16);
+  color: var(--ink);
+}
+
+.error-details summary {
+  display: list-item;
+  min-height: 44px;
+  padding: 11px 2px 9px;
+  color: var(--danger);
+  cursor: pointer;
+  font-weight: 600;
+  line-height: 1.41;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.error-details pre {
+  max-height: 360px;
+  overflow: auto;
+  margin: 0 0 4px;
+  border: 1px solid rgba(29, 29, 31, 0.12);
+  border-radius: var(--radius-sm);
+  padding: 12px;
+  background: var(--canvas);
+  color: var(--ink);
+  font-family: ui-monospace, "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  font-size: 12px;
+  line-height: 1.5;
+  letter-spacing: 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.test-error-box {
+  margin-top: 17px;
 }
 
 .thumb-button {
@@ -799,6 +846,10 @@ select {
   .reference-item .icon-button {
     grid-column: 1 / -1;
     width: 100%;
+  }
+
+  .error-details pre {
+    max-height: 280px;
   }
 
   .lightbox figure {

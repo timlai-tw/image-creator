@@ -1,4 +1,5 @@
 import './styles.css';
+import { formatError } from './errors';
 import { buildStructuredPrompt, resolveTemplatePrompt, styleGroups, templates } from './prompt';
 import { generateImages, testConnection } from './providers';
 import {
@@ -8,7 +9,6 @@ import {
   deleteHistory,
   getHistory,
   getHistoryUsage,
-  getMessage,
   loadSecrets,
   loadSettings,
   saveSecrets,
@@ -224,6 +224,7 @@ function renderShell(): void {
           <button class="secondary-button" id="test-connection" type="button">測試連線</button>
           <span class="field-note" id="test-result">測試圖不會寫入歷史。</span>
         </div>
+        <div class="error-box test-error-box" id="test-error-box" hidden></div>
         <div class="test-preview" id="test-preview"></div>
       </section>
     </div>
@@ -500,7 +501,7 @@ async function addReferenceFiles(files: File[]): Promise<void> {
         sizeBytes: normalizedFile.size
       });
     } catch (error) {
-      showError(getMessage(error));
+      showError(error);
     }
   }
   renderReferences();
@@ -661,7 +662,7 @@ async function runGeneration(isTest: boolean): Promise<void> {
     await refreshHistory();
     setStatus('完成');
   } catch (error) {
-    showError(normalizeError(error));
+    showError(error);
     setStatus('發生錯誤');
   } finally {
     setBusy(false);
@@ -669,7 +670,7 @@ async function runGeneration(isTest: boolean): Promise<void> {
 }
 
 async function runConnectionTest(): Promise<void> {
-  clearError();
+  clearError('#test-error-box');
   const result = $('#test-result');
   const preview = $('#test-preview');
   result.textContent = '測試中...';
@@ -682,7 +683,8 @@ async function runConnectionTest(): Promise<void> {
     preview.innerHTML = `<img src="${testPreviewUrl}" alt="測試連線產生的圖片" />`;
     result.textContent = '測試成功，測試圖未寫入歷史。';
   } catch (error) {
-    result.textContent = normalizeError(error);
+    result.textContent = '測試失敗。';
+    showError(error, '#test-error-box');
   }
 }
 
@@ -691,7 +693,7 @@ async function refreshHistory(): Promise<void> {
     historyEntries = await getHistory();
     renderHistory();
   } catch (error) {
-    showError(getMessage(error));
+    showError(error);
   }
 }
 
@@ -769,7 +771,7 @@ async function removeHistoryEntry(id: string): Promise<void> {
     await deleteHistory(id);
     await refreshHistory();
   } catch (error) {
-    showError(getMessage(error));
+    showError(error);
   }
 }
 
@@ -780,7 +782,7 @@ async function clearAllHistory(): Promise<void> {
     closeLightbox();
     await refreshHistory();
   } catch (error) {
-    showError(getMessage(error));
+    showError(error);
   }
 }
 
@@ -793,7 +795,7 @@ async function downloadAllAsZip(): Promise<void> {
     const zip = await buildZip(historyEntries.map(entry => ({ name: entry.fileName, blob: entry.blob })));
     downloadBlob(zip, `generated_images_${new Date().toISOString().slice(0, 10)}.zip`);
   } catch (error) {
-    showError(`ZIP 產生失敗：${getMessage(error)}`);
+    showError(new Error('ZIP 產生失敗。', { cause: error }));
   }
 }
 
@@ -863,15 +865,30 @@ function setStatus(status: '等待輸入' | '生成中' | '完成' | '發生錯�
   pill.dataset.status = status;
 }
 
-function showError(message: string): void {
-  const box = $('#error-box');
-  box.textContent = message;
+function showError(error: unknown, selector = '#error-box'): void {
+  const box = $(selector);
+  const presentation = formatError(error, secrets);
+  const message = document.createElement('p');
+  message.className = 'error-message';
+  message.textContent = presentation.summary;
+  box.replaceChildren(message);
+
+  if (typeof error !== 'string') {
+    const details = document.createElement('details');
+    details.className = 'error-details';
+    const summary = document.createElement('summary');
+    summary.textContent = '詳細資訊';
+    const content = document.createElement('pre');
+    content.textContent = presentation.details;
+    details.append(summary, content);
+    box.append(details);
+  }
   box.removeAttribute('hidden');
 }
 
-function clearError(): void {
-  const box = $('#error-box');
-  box.textContent = '';
+function clearError(selector = '#error-box'): void {
+  const box = $(selector);
+  box.replaceChildren();
   box.setAttribute('hidden', '');
 }
 
@@ -879,7 +896,7 @@ function persistSettings(): void {
   try {
     saveSettings(settings);
   } catch (error) {
-    showError(getMessage(error));
+    showError(error);
   }
 }
 
@@ -887,7 +904,7 @@ function persistSecrets(): void {
   try {
     saveSecrets(secrets);
   } catch (error) {
-    showError(getMessage(error));
+    showError(error);
   }
 }
 
@@ -923,13 +940,6 @@ async function hashFile(file: File): Promise<string> {
 function normalizeMimeType(type: string): string {
   if (type === 'image/jpg') return 'image/jpeg';
   return type.toLowerCase();
-}
-
-function normalizeError(error: unknown): string {
-  if (error instanceof TypeError && error.message.toLowerCase().includes('fetch')) {
-    return '網路請求失敗，可能是 CORS、連線中斷或 Endpoint 無法存取。';
-  }
-  return getMessage(error);
 }
 
 function clamp(value: number, min: number, max: number): number {

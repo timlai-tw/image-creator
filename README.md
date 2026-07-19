@@ -8,6 +8,7 @@
 
 - 支援 OpenAI Images API、Azure OpenAI Images API、Gemini API。
 - 支援文字生圖與參考圖片加文字生圖。
+- 生圖與測試連線失敗時，可展開「詳細資訊」查看 HTTP 狀態、回應內容與 exception stack。
 - 提供提示詞範本、風格調色盤與結構化 prompt 組合。
 - 支援輸出尺寸、品質、格式、背景、張數、壓縮、審查模式設定。
 - 支援 Gemini API 的 aspect ratio 與 image size 設定。
@@ -160,6 +161,7 @@ POST {geminiApiEndpoint}/models/{geminiApiModel}:generateContent
 - 本專案不提供後端代理；所有模型請求都由瀏覽器直接送出。
 - 官方 API 的 CORS 政策可能影響純前端直連；若遇到 CORS 限制，可改用使用者自行啟動的本機代理或相容本機端點。
 - API Key 明文保存在 `localStorage`，僅建議作為個人本機工具使用。
+- 錯誤詳細資訊只保留在目前頁面，不會寫入 localStorage、IndexedDB 或伺服器。介面會遮罩目前設定的 API Key 或 Token，但 provider 回應仍可能包含其他敏感資料，分享前請先檢查內容。
 - 參考圖片與歷史圖片會占用瀏覽器儲存空間，可在介面中查看容量並清除歷史。
 
 ## 專案結構

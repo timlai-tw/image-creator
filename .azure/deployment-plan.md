@@ -17,8 +17,8 @@ Deploy the existing `image-creator` project (Vite + TypeScript static SPA, no ba
   - Runtime: `NODE|24-lts` (Linux), SKU: Basic, State: Running
   - Hostnames: `image.timlai.dev`, `image-abhyhdd4bfesd3cc.japaneast-01.azurewebsites.net`
   - No app settings currently configured.
-- `.deployment` already sets `SCM_DO_BUILD_DURING_DEPLOYMENT=true`, so Oryx will run `npm install` + `npm run build` (build script = `tsc --noEmit && vite build`) during zip deploy.
-- Gap: after Oryx builds `dist/`, there is nothing to serve the static files (no start command). Need a minimal static file server.
+- `.deployment` sets `SCM_DO_BUILD_DURING_DEPLOYMENT=true`, but the two most recent OneDeploy attempts failed while running the Oryx build.
+- The project now has a minimal static file server and a `start` script; local production build, startup, and HTTP smoke test pass.
 
 ## Architecture
 
@@ -33,7 +33,7 @@ Application-level changes needed:
 
 1. Add `server.js` + update `package.json` `start` script.
 2. Build and smoke-test locally (`npm run build`, run `node server.js`, curl `http://localhost:8080`).
-3. Zip the project source (excluding `node_modules`, `dist`, `.git`) and deploy via `az webapp deploy --type zip` (Oryx remote build) to resource group `timlai.dev`, app `image`, subscription `3b303712-1a84-45eb-bfe6-9dc125bf0e6e`.
+3. Disable `SCM_DO_BUILD_DURING_DEPLOYMENT`, package the locally validated `dist/`, `server.js`, `package.json`, and `package-lock.json`, then deploy via `az webapp deploy --type zip` to resource group `timlai.dev`, app `image`, subscription `3b303712-1a84-45eb-bfe6-9dc125bf0e6e`.
 4. Verify deployment: check deployment status, then curl the live hostnames (`https://image.timlai.dev`, `https://image-abhyhdd4bfesd3cc.japaneast-01.azurewebsites.net`).
 
 ## Security
@@ -43,4 +43,10 @@ Application-level changes needed:
 
 ## Validation Proof
 
-Pending — to be filled in after deployment with HTTP status checks against the live site.
+- 2026-07-19: `npm run build` passed (`tsc --noEmit && vite build`, Vite 8.1.0, 10 modules transformed).
+- 2026-07-19: `npm start` listened on port 8080 and `Invoke-WebRequest http://127.0.0.1:8080/` returned HTTP 200 with the generated application script reference.
+- 2026-07-19: Azure target verified as running Linux App Service `image`, runtime `NODE|24-lts`, HTTPS-only, with custom hostname `image.timlai.dev`.
+- 2026-07-19: No infrastructure templates or RBAC changes are involved; static role verification is not applicable.
+- 2026-07-19: OneDeploy deployment `acf2c1a3-5fad-4ac9-9e31-e3a79b4d8dfc` completed successfully and became active.
+- 2026-07-19: `https://image.timlai.dev/` and the deployed JavaScript asset returned HTTP 200; the live HTML references the current build asset `/assets/index-yEEs9IeB.js`.
+- 2026-07-19: Added `deploy.ps1` to reproduce the validated build, package deployment, and live version verification flow.

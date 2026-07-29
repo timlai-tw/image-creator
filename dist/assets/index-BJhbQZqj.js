@@ -19,7 +19,7 @@
           <p class="hero-subtitle">專為個人使用設計的影像生成工作台，<br/>支援文字、風格、參考圖片與歷史管理。</p>
           <div class="hero-actions">
             <button class="primary-button" id="start-creating" type="button">開始創作</button>
-            <button class="secondary-button" id="random-template" type="button">靈感推薦</button>
+            <button class="secondary-button aurora" id="random-template" type="button">靈感推薦</button>
           </div>
         </div>
       </section>
@@ -61,7 +61,7 @@
           <div class="reference-list" id="reference-list"></div>
         </article>
 
-        <article class="panel">
+        <article class="panel aurora">
           <div class="panel-heading">
             <div>
               <p class="eyebrow">Templates</p>
@@ -71,7 +71,7 @@
           <div class="template-grid" id="template-grid"></div>
         </article>
 
-        <article class="panel">
+        <article class="panel aurora">
           <div class="panel-heading">
             <div>
               <p class="eyebrow">Palette</p>
